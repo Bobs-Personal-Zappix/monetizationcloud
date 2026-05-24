@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>monetizationCloud — An Outcomes Enablement Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=Manrope:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  /* ── Pulled directly from the monetizationCloud logo ── */
+  --sky:#5BAAD4;        /* "monetization" text blue                  */
+  --sky-dark:#3A8FC4;   /* "Cloud" deeper blue                       */
+  --sky-deep:#1E5A80;   /* rich dark blue for dark bg accents         */
+  --sky-pale:#EAF4FB;   /* very light blue tint for hover/bg          */
+
+  --green:#4AAA5A;      /* logo stack top layer bright green           */
+  --green-dark:#3A8A4A; /* logo tree / mid-green                      */
+  --green-deep:#1E5028; /* deep forest for dark sections               */
+  --green-light:#6AC47A;/* lighter green for hover / italic em         */
+  --green-pale:#EAF4EC; /* pale green surface                         */
+
+  --teal:#2AACAA;       /* logo stack middle teal-green layer          */
+  --teal-dark:#1A7A88;  /* deeper teal                                */
+
+  --slate-blue:#4A80AA; /* logo stack layer 4 steel-blue              */
+  --deep-blue:#2A5070;  /* logo stack bottom layer                    */
+
+  /* ── Neutrals ── */
+  --white:#FFFFFF;
+  --cream:#F7FAF8;      /* slightly green-tinted off-white             */
+  --off:#EFF4F0;        /* light surface with green tint               */
+  --text:#1A2820;       /* very dark green-black for body              */
+  --gray:#5A6A70;       /* logo subtitle gray                         */
+  --border:#C8D8CC;     /* green-tinted border                        */
+
+  /* ── Dark section backgrounds ── */
+  --dark:#0A1410;       /* near-black with green undertone             */
+  --dark2:#0F1E18;      /* slightly lighter dark green-black           */
+  --dark-mid:#142010;   /* mid-dark for approach section               */
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--text);font-family:'Manrope',sans-serif;overflow-x:hidden;}
+a,button{cursor:pointer;}
+
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:0 4rem;height:70px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(247,250,248,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;flex-direction:column;}
+.nav-wordmark{font-family:'Manrope',sans-serif;font-size:18px;font-weight:700;letter-spacing:-0.02em;line-height:1;}
+.nav-wordmark .w-blue{color:var(--sky);}
+.nav-wordmark .w-dark{color:var(--sky-dark);}
+.nav-tagline{font-family:'Space Mono',monospace;font-size:8px;color:var(--gray);letter-spacing:0.1em;margin-top:3px;}
+.nav-links{display:flex;gap:2.5rem;align-items:center;}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.05em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--green-dark);}
+.nav-cta{
+  padding:0.55rem 1.5rem;background:var(--green-deep);color:#fff;
+  font-size:11px;font-weight:600;letter-spacing:0.07em;
+  text-decoration:none;border-radius:2px;transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--green);}
+
+/* ══════════════════════════════════════
+   HERO — dark left / light right
+══════════════════════════════════════ */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+
+.hero-left{
+  background:var(--dark);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 4rem 6rem;position:relative;overflow:hidden;
+}
+.hero-left-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(74,170,90,0.05) 1px,transparent 1px);
+  background-size:30px 30px;pointer-events:none;
+}
+.hero-left-glow{
+  position:absolute;bottom:-15%;left:-10%;width:480px;height:480px;
+  background:radial-gradient(circle,rgba(58,138,74,0.14) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-left-glow2{
+  position:absolute;top:-10%;right:0%;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(91,170,212,0.07) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-left::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(74,170,90,0.4),transparent);
+}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:2rem;}
+.eyebrow-line{width:28px;height:1px;background:var(--green);}
+.eyebrow-text{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.22em;color:#fff;text-transform:uppercase;
+}
+
+.hero-h1{
+  font-family:'Fraunces',serif;font-weight:900;
+  font-size:clamp(3rem,5.5vw,4.8rem);
+  line-height:0.98;color:#fff;margin-bottom:1.75rem;letter-spacing:-0.02em;
+}
+.hero-h1 em{color:var(--green-light);font-style:italic;font-weight:700;}
+
+.hero-sub{
+  font-size:1rem;color:rgba(255,255,255,0.45);
+  line-height:1.9;font-weight:300;margin-bottom:2.5rem;max-width:400px;
+}
+.hero-sub strong{color:rgba(160,220,180,0.85);font-weight:500;}
+
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  display:inline-block;padding:0.9rem 2rem;
+  background:var(--green);color:#fff;
+  font-size:12px;font-weight:700;letter-spacing:0.08em;
+  text-decoration:none;text-transform:uppercase;
+  border-radius:2px;transition:all 0.2s;border:none;cursor:pointer;
+}
+.btn-primary:hover{background:var(--green-light);transform:translateY(-1px);}
+.btn-ghost{
+  display:inline-block;padding:0.9rem 2rem;background:transparent;
+  color:rgba(255,255,255,0.5);font-size:12px;font-weight:500;
+  letter-spacing:0.06em;text-decoration:none;
+  border:1px solid rgba(255,255,255,0.12);border-radius:2px;transition:all 0.2s;
+}
+.btn-ghost:hover{border-color:var(--green);color:var(--green-light);}
+
+.hero-right{
+  background:var(--cream);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:9rem 4rem 6rem;position:relative;overflow:hidden;
+}
+.hero-right::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 55% 45%,rgba(74,170,90,0.06) 0%,transparent 65%);
+}
+
+.hero-quote{
+  font-family:'Fraunces',serif;font-weight:400;font-size:1rem;
+  color:var(--sky-dark);margin-bottom:2rem;font-style:italic;
+  line-height:1.7;opacity:0.75;max-width:360px;position:relative;z-index:1;
+}
+
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--border);margin-bottom:1.5rem;
+  width:100%;max-width:380px;position:relative;z-index:1;
+}
+.hstat{background:var(--white);padding:1.4rem;transition:background 0.2s;position:relative;overflow:hidden;}
+.hstat:hover{background:var(--green-pale);}
+.hstat::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--green-dark),var(--sky));
+  transform:scaleX(0);transform-origin:left;transition:transform 0.3s;
+}
+.hstat:hover::after{transform:scaleX(1);}
+.hstat-num{
+  font-family:'Fraunces',serif;font-weight:700;font-size:2.6rem;
+  line-height:1;color:var(--sky-dark);margin-bottom:0.2rem;
+}
+.hstat-label{font-size:9px;letter-spacing:0.14em;color:var(--gray);text-transform:uppercase;font-weight:600;}
+
+/* hero scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:2rem;right:4rem;
+  display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.3;
+}
+.scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--green-dark),transparent);animation:sp 2s infinite;}
+@keyframes sp{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);}100%{transform:scaleY(0);transform-origin:bottom;}}
+.scroll-label{font-family:'Space Mono',monospace;font-size:8px;letter-spacing:0.2em;color:var(--gray);}
+
+/* ══════════════════════════════════════
+   MARQUEE
+══════════════════════════════════════ */
+.marquee-band{background:var(--green-deep);padding:0.9rem 0;overflow:hidden;white-space:nowrap;}
+.marquee-track{display:inline-block;animation:mq 28s linear infinite;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.mq-item{display:inline-block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.18em;color:rgba(255,255,255,0.55);text-transform:uppercase;padding:0 2.5rem;}
+.mq-sep{display:inline-block;color:var(--green-light);padding:0 0.5rem;opacity:0.65;}
+
+/* ══════════════════════════════════════
+   SHARED SECTION STYLES
+══════════════════════════════════════ */
+.sec{padding:8rem 4rem;}
+.sec-inner{max-width:1200px;margin:0 auto;}
+.sec-label{
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--green);margin-bottom:0.75rem;
+}
+.sec-title{
+  font-family:'Fraunces',serif;font-weight:800;
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  line-height:1.05;margin-bottom:1.5rem;letter-spacing:-0.02em;
+  color:var(--sky-dark);
+}
+.sec-title em{color:var(--green);font-style:italic;font-weight:700;}
+.sec-body{color:var(--gray);line-height:1.9;font-size:1rem;font-weight:300;}
+.sec-body strong{color:var(--text);font-weight:600;}
+
+/* dark-section overrides */
+.sec-dark .sec-label{color:var(--green-light);}
+.sec-dark .sec-title{color:#fff;}
+.sec-dark .sec-title em{color:var(--green-light);}
+.sec-dark .sec-body{color:rgba(255,255,255,0.4);}
+.sec-dark .sec-body strong{color:rgba(180,230,200,0.8);}
+
+/* ══════════════════════════════════════
+   REVOPS — white bg
+══════════════════════════════════════ */
+#revops{background:var(--white);}
+.revops-grid{display:grid;grid-template-columns:24px 1fr;gap:3.5rem;align-items:start;margin-bottom:5rem;}
+.vert-label{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:'Space Mono',monospace;font-size:9px;
+  letter-spacing:0.2em;color:var(--green);text-transform:uppercase;white-space:nowrap;
+}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);}
+.pillar{padding:2rem 1.5rem;border-right:1px solid var(--border);position:relative;overflow:hidden;transition:background 0.2s;}
+.pillar:last-child{border-right:none;}
+.pillar:hover{background:var(--green-pale);}
+.pillar-num{font-family:'Fraunces',serif;font-weight:300;font-size:3.5rem;color:rgba(74,170,90,0.1);line-height:1;margin-bottom:0.4rem;}
+.pillar-bar{width:18px;height:2px;background:var(--green);margin-bottom:0.9rem;}
+.pillar-title{font-family:'Manrope',sans-serif;font-weight:700;font-size:0.85rem;color:var(--sky-dark);margin-bottom:0.4rem;line-height:1.3;}
+.pillar-desc{font-size:0.78rem;color:var(--gray);line-height:1.7;font-weight:300;}
+
+/* ══════════════════════════════════════
+   SERVICES — dark bg
+══════════════════════════════════════ */
+#services{background:var(--dark);position:relative;overflow:hidden;}
+.svc-watermark{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Fraunces',serif;font-weight:900;font-size:20vw;
+  color:rgba(255,255,255,0.012);white-space:nowrap;pointer-events:none;
+  letter-spacing:-0.04em;user-select:none;
+}
+.svc-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;}
+.svc-intro{max-width:360px;color:rgba(255,255,255,0.35);line-height:1.9;font-size:0.9rem;font-weight:300;}
+.svc-intro strong{color:rgba(160,220,180,0.7);}
+.svc-row{padding:2.25rem 0;border-bottom:1px solid rgba(255,255,255,0.05);display:grid;grid-template-columns:60px 260px 1fr;gap:3rem;align-items:start;transition:padding-left 0.25s;}
+.svc-row:first-child{border-top:1px solid rgba(255,255,255,0.05);}
+.svc-row:hover{padding-left:0.75rem;}
+.svc-n{font-family:'Fraunces',serif;font-weight:300;font-size:3rem;color:rgba(74,170,90,0.18);line-height:1;padding-top:0.1rem;}
+.svc-name{font-family:'Fraunces',serif;font-weight:700;font-size:1.2rem;color:#fff;line-height:1.25;margin-bottom:0.6rem;letter-spacing:-0.01em;}
+.svc-tag{display:inline-block;font-family:'Space Mono',monospace;font-size:8px;padding:0.2rem 0.65rem;border:1px solid rgba(74,170,90,0.3);color:var(--green-light);letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;}
+.svc-desc{font-size:0.84rem;color:rgba(255,255,255,0.35);line-height:1.85;font-weight:300;}
+
+/* ══════════════════════════════════════
+   APPROACH — dark-mid bg
+══════════════════════════════════════ */
+#approach{background:var(--dark-mid);}
+.approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:7rem;align-items:start;}
+.modes{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.5rem;}
+.mode{padding:1rem 1.25rem;border:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:0.85rem;transition:all 0.2s;border-radius:2px;}
+.mode:hover{border-color:rgba(74,170,90,0.25);background:rgba(74,170,90,0.04);}
+.mode-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.mode-text{font-size:0.875rem;color:rgba(255,255,255,0.45);font-weight:300;line-height:1.5;}
+.mode-text strong{color:#fff;font-weight:600;}
+.layers{display:flex;flex-direction:column;gap:2px;}
+.al{display:flex;align-items:stretch;}
+.al-num{
+  width:48px;display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:300;font-size:1.8rem;
+  color:rgba(74,170,90,0.22);flex-shrink:0;
+  background:rgba(255,255,255,0.015);
+  border:1px solid rgba(255,255,255,0.04);border-right:none;
+}
+.al-body{flex:1;padding:1.3rem 1.4rem;border:1px solid rgba(255,255,255,0.05);border-left:2px solid;transition:background 0.2s;}
+.al:hover .al-body{background:rgba(74,170,90,0.04);}
+.al-title{font-family:'Manrope',sans-serif;font-weight:700;font-size:0.87rem;color:#fff;margin-bottom:0.3rem;}
+.al-desc{font-size:0.77rem;color:rgba(255,255,255,0.32);line-height:1.65;font-weight:300;}
+.al-tag{font-family:'Space Mono',monospace;font-size:7px;letter-spacing:0.1em;margin-top:0.45rem;display:inline-block;padding:0.12rem 0.5rem;border-radius:100px;}
+
+/* ══════════════════════════════════════
+   WHO WE SERVE — cream bg
+══════════════════════════════════════ */
+#who{background:var(--cream);}
+.who-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:4rem;}
+.who-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);}
+.who-card{background:var(--white);padding:2.75rem 2.25rem;transition:background 0.25s;position:relative;overflow:hidden;}
+.who-card:hover{background:var(--green-pale);}
+.who-card-num{font-family:'Fraunces',serif;font-weight:300;font-size:5rem;color:rgba(91,170,212,0.08);line-height:1;position:absolute;bottom:1.25rem;right:1.75rem;}
+.who-card-icon{margin-bottom:1.75rem;}
+.who-card-stage{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:var(--green);text-transform:uppercase;margin-bottom:0.6rem;}
+.who-card-title{font-family:'Fraunces',serif;font-weight:800;font-size:1.3rem;color:var(--sky-dark);margin-bottom:0.65rem;line-height:1.2;letter-spacing:-0.01em;}
+.who-card-desc{font-size:0.84rem;color:var(--gray);line-height:1.8;font-weight:300;}
+
+/* ══════════════════════════════════════
+   WHY — split dark green / white
+══════════════════════════════════════ */
+#why{padding:0;}
+.why-split{display:grid;grid-template-columns:1fr 1fr;}
+.why-dark{background:var(--green-deep);padding:7rem 4rem;position:relative;overflow:hidden;}
+.why-dark::before{content:'';position:absolute;top:-20%;right:-15%;width:500px;height:500px;background:radial-gradient(circle,rgba(106,196,122,0.08) 0%,transparent 60%);}
+.why-inner{position:relative;max-width:480px;}
+.why-eyebrow{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.2em;color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:1.25rem;}
+.why-title{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.08;margin-bottom:2rem;letter-spacing:-0.02em;}
+.why-title em{color:var(--green-light);font-style:italic;}
+.why-pts{display:flex;flex-direction:column;gap:1.4rem;}
+.why-pt{display:flex;gap:1rem;align-items:flex-start;}
+.why-dot{width:6px;height:6px;min-width:6px;background:var(--green-light);border-radius:50%;margin-top:8px;}
+.why-pt-title{font-weight:600;font-size:0.88rem;color:#fff;margin-bottom:0.2rem;}
+.why-pt-body{font-size:0.8rem;color:rgba(255,255,255,0.42);line-height:1.65;font-weight:300;}
+.why-light{padding:7rem 4rem;background:var(--white);}
+.why-light-inner{max-width:480px;}
+.why-quote{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.4rem,2.2vw,1.9rem);color:var(--sky-dark);line-height:1.5;font-style:italic;margin-bottom:2rem;letter-spacing:-0.01em;}
+.why-quote em{color:var(--green);font-style:normal;font-weight:800;}
+.why-rule{width:40px;height:2px;background:var(--green);margin-bottom:2rem;}
+.why-body{color:var(--gray);line-height:1.9;font-size:0.95rem;font-weight:300;}
+.why-body strong{color:var(--text);font-weight:600;}
+
+/* ══════════════════════════════════════
+   CONTACT — dark
+══════════════════════════════════════ */
+#contact{background:var(--dark2);padding:8rem 4rem;position:relative;overflow:hidden;}
+#contact::before{content:'';position:absolute;top:-30%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(58,138,74,0.07) 0%,transparent 60%);pointer-events:none;}
+.contact-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:start;position:relative;}
+.contact-label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.22em;color:var(--green-light);text-transform:uppercase;margin-bottom:1.25rem;}
+.contact-title{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.2rem,3.8vw,3.2rem);color:#fff;line-height:1.05;margin-bottom:1.5rem;letter-spacing:-0.02em;}
+.contact-title em{color:var(--green-light);font-style:italic;}
+.contact-body{color:rgba(255,255,255,0.35);line-height:1.9;font-size:0.95rem;font-weight:300;margin-bottom:2.5rem;}
+.contact-pts{display:flex;flex-direction:column;gap:1rem;}
+.cpt{display:flex;align-items:flex-start;gap:0.85rem;}
+.cpt-dot{width:5px;height:5px;min-width:5px;background:var(--green-light);border-radius:50%;margin-top:8px;}
+.cpt-text{font-size:0.87rem;color:rgba(255,255,255,0.4);font-weight:300;line-height:1.5;}
+.cpt-text strong{color:#fff;font-weight:600;}
+.form{display:flex;flex-direction:column;gap:1.25rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.ff{display:flex;flex-direction:column;gap:0.4rem;}
+.ff label{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.15em;color:rgba(255,255,255,0.25);text-transform:uppercase;}
+.ff input,.ff textarea,.ff select{
+  background:rgba(255,255,255,0.04);border:none;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  color:#fff;padding:0.8rem 0.25rem;
+  font-family:'Manrope',sans-serif;font-size:0.9rem;
+  outline:none;transition:border-color 0.2s;border-radius:0;
+}
+.ff input:focus,.ff textarea:focus,.ff select:focus{border-bottom-color:rgba(74,170,90,0.7);}
+.ff input::placeholder,.ff textarea::placeholder{color:rgba(255,255,255,0.15);}
+.ff textarea{resize:none;height:110px;}
+.ff select option{background:var(--dark2);}
+.btn-submit{
+  width:100%;padding:1.1rem;background:var(--green);color:#fff;
+  font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;border:none;
+  cursor:pointer;transition:all 0.2s;border-radius:2px;
+}
+.btn-submit:hover{background:var(--green-light);}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer{background:#040A06;padding:2rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,0.05);}
+.fl{font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.18);letter-spacing:0.05em;line-height:2;}
+.fr{display:flex;gap:1.5rem;flex-wrap:wrap;}
+.fr a{font-family:'Space Mono',monospace;font-size:9px;color:rgba(91,170,212,0.45);text-decoration:none;letter-spacing:0.05em;transition:color 0.2s;}
+.fr a:hover{color:var(--sky);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-wordmark"><span class="w-blue">monetization</span><span class="w-dark">Cloud</span></div>
+    <div class="nav-tagline">An Outcomes Enablement Platform · Est. 2015</div>
+  </div>
+  <div class="nav-links">
+    <a href="#revops">RevOps</a>
+    <a href="#services">Services</a>
+    <a href="#approach">Approach</a>
+    <a href="#who">Who We Serve</a>
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-left-dots"></div>
+    <div class="hero-left-glow"></div>
+    <div class="hero-left-glow2"></div>
+    <div style="position:relative;z-index:2;">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow-text">Revenue Operations Consulting</div>
+      </div>
+      <h1 class="hero-h1">Revenue<br/>Doesn't<br/>Run <em>Itself.</em></h1>
+      <p class="hero-sub">monetizationCloud is a RevOps consulting and managed services practice that designs and operates the <strong>revenue engine</strong> behind your business — from strategy through daily execution.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Build My Revenue Engine</a>
+        <a href="#services" class="btn-ghost">See What We Do</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div style="position:relative;z-index:2;width:100%;max-width:380px;">
+      <p class="hero-quote">"The revenue engine that scales your business starts with strategy and then aligns the technology to it."</p>
+
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">6</div><div class="hstat-label">Practice Areas</div></div>
+        <div class="hstat"><div class="hstat-num">2015</div><div class="hstat-label">Founded</div></div>
+        <div class="hstat"><div class="hstat-num">3</div><div class="hstat-label">Delivery Models</div></div>
+        <div class="hstat"><div class="hstat-num">1</div><div class="hstat-label">Outcome Focus</div></div>
+      </div>
+
+      <!-- Platform stack SVG — colors pulled from logo icon layers -->
+      <svg viewBox="0 0 380 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;filter:drop-shadow(0 6px 20px rgba(0,0,0,0.08));">
+        <defs>
+          <linearGradient id="L1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3A9A4A"/><stop offset="100%" stop-color="#5ABB6A"/>
+          </linearGradient>
+          <linearGradient id="L2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2A8A50"/><stop offset="100%" stop-color="#3AAA68"/>
+          </linearGradient>
+          <linearGradient id="L3" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2AACAA"/><stop offset="100%" stop-color="#3ABCBA"/>
+          </linearGradient>
+          <linearGradient id="L4" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3A90C0"/><stop offset="100%" stop-color="#5BAAD4"/>
+          </linearGradient>
+          <linearGradient id="L5" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#3A6090"/><stop offset="100%" stop-color="#4A78AA"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Tree canopy -->
+        <ellipse cx="190" cy="32" rx="38" ry="26" fill="#3A8A4A" opacity="0.92"/>
+        <ellipse cx="172" cy="40" rx="25" ry="18" fill="#4AAA5A" opacity="0.75"/>
+        <ellipse cx="208" cy="38" rx="27" ry="20" fill="#2A7A3A" opacity="0.75"/>
+        <ellipse cx="190" cy="16" rx="28" ry="20" fill="#5ABB6A" opacity="0.82"/>
+        <ellipse cx="178" cy="24" rx="16" ry="12" fill="#6AC47A" opacity="0.6"/>
+        <ellipse cx="202" cy="22" rx="18" ry="14" fill="#4AAA5A" opacity="0.65"/>
+        <circle cx="182" cy="12" r="5" fill="#7AD48A" opacity="0.7"/>
+        <circle cx="198" cy="10" r="4" fill="#5ABB6A" opacity="0.65"/>
+        <circle cx="175" cy="20" r="3.5" fill="#7AD48A" opacity="0.55"/>
+        <circle cx="206" cy="16" r="4" fill="#4AAA5A" opacity="0.6"/>
+        <!-- Trunk -->
+        <rect x="185" y="54" width="10" height="22" rx="2" fill="#7A5230" opacity="0.8"/>
+
+        <!-- Layer 1 — Outcomes -->
+        <rect x="90" y="76" width="200" height="38" rx="3" fill="url(#L1)"/>
+        <text x="190" y="91" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.08em">OUTCOMES</text>
+        <text x="190" y="105" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Define the destination first</text>
+
+        <line x1="190" y1="114" x2="190" y2="124" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="2 3"/>
+
+        <!-- Layer 2 — Revenue Strategy -->
+        <rect x="65" y="126" width="250" height="38" rx="3" fill="url(#L2)"/>
+        <text x="190" y="141" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.08em">REVENUE STRATEGY</text>
+        <text x="190" y="155" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">GTM · Pricing · Sales Motion</text>
+
+        <line x1="190" y1="164" x2="190" y2="174" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="2 3"/>
+
+        <!-- Layer 3 — Process -->
+        <rect x="38" y="176" width="304" height="38" rx="3" fill="url(#L3)"/>
+        <text x="190" y="191" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.08em">PROCESS &amp; BEST PRACTICES</text>
+        <text x="190" y="205" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Playbooks · Cadences · Operations</text>
+
+        <line x1="190" y1="214" x2="190" y2="224" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="2 3"/>
+
+        <!-- Layer 4 — Systems -->
+        <rect x="14" y="226" width="352" height="38" rx="3" fill="url(#L4)"/>
+        <text x="190" y="241" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.08em">SYSTEMS &amp; TECHNOLOGY</text>
+        <text x="190" y="255" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" fill="rgba(255,255,255,0.85)">CRM · MAP · BI · Revenue Tech</text>
+
+        <line x1="190" y1="264" x2="190" y2="274" stroke="rgba(255,255,255,0.25)" stroke-width="1" stroke-dasharray="2 3"/>
+
+        <!-- Layer 5 — Managed Ops -->
+        <rect x="0" y="276" width="380" height="38" rx="3" fill="url(#L5)"/>
+        <text x="190" y="291" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10" fill="#fff" font-weight="700" letter-spacing="0.08em">MANAGED OPERATIONS</text>
+        <text x="190" y="305" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8" fill="rgba(255,255,255,0.8)">Day-to-day RevOps ownership</text>
+      </svg>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <div class="scroll-label">Scroll</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span class="mq-item">Revenue Strategy</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Sales Operations</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Marketing Operations</span><span class="mq-sep">✦</span>
+    <span class="mq-item">CRM &amp; Tech Stack</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Revenue Intelligence</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Managed RevOps</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Business Model Design</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Revenue Strategy</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Sales Operations</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Marketing Operations</span><span class="mq-sep">✦</span>
+    <span class="mq-item">CRM &amp; Tech Stack</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Revenue Intelligence</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Managed RevOps</span><span class="mq-sep">✦</span>
+    <span class="mq-item">Business Model Design</span><span class="mq-sep">✦</span>
+  </div>
+</div>
+
+<!-- REVOPS -->
+<section id="revops" class="sec">
+  <div class="sec-inner">
+    <div class="revops-grid">
+      <div class="vert-label">Revenue Operations</div>
+      <div>
+        <h2 class="sec-title">RevOps is the <em>Operating<br/>System</em> of Your Revenue.</h2>
+        <p class="sec-body">Revenue Operations aligns your sales, marketing, and customer success teams around shared data, shared process, and shared accountability. When RevOps is working, <strong>everything compounds</strong>. When it's missing or broken, everyone works harder for worse results.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-title">Sales Operations</div>
+        <div class="pillar-desc">Process, pipeline, forecasting, and territory design built for how your team actually sells.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-title">Marketing Operations</div>
+        <div class="pillar-desc">Lead management, attribution, automation, and demand gen infrastructure connected to revenue.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-title">Systems &amp; Technology</div>
+        <div class="pillar-desc">CRM, MAP, and revenue tech stack selected, built, and integrated for your specific model.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <div class="pillar-bar"></div>
+        <div class="pillar-title">Revenue Intelligence</div>
+        <div class="pillar-desc">Dashboards and analytics giving leadership real-time visibility into the health of your revenue engine.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec sec-dark">
+  <div class="svc-watermark">REVENUE</div>
+  <div class="sec-inner">
+    <div class="svc-header">
+      <h2 class="sec-title">Six Ways We<br/>Enable Your <em>Revenue.</em></h2>
+      <p class="svc-intro">From strategy through daily operations, monetizationCloud delivers across the <strong>full spectrum</strong> of revenue operations.</p>
+    </div>
+    <div>
+      <div class="svc-row"><div class="svc-n">01</div><div><div class="svc-name">Revenue Strategy &amp; Business Model Design</div><div class="svc-tag">Strategy</div></div><div class="svc-desc">We design the revenue architecture of your business — GTM model, pricing, packaging, sales motion, and channel strategy — built around your growth outcomes, not a generic playbook.</div></div>
+      <div class="svc-row"><div class="svc-n">02</div><div><div class="svc-name">Sales Operations</div><div class="svc-tag">Operations</div></div><div class="svc-desc">Sales process design, pipeline management, forecasting frameworks, quota and territory models, and the operational infrastructure your sales team needs to execute consistently.</div></div>
+      <div class="svc-row"><div class="svc-n">03</div><div><div class="svc-name">Marketing Operations</div><div class="svc-tag">Operations</div></div><div class="svc-desc">Lead management, campaign operations, marketing automation, attribution modeling, and demand generation infrastructure — all connected and measured against revenue outcomes.</div></div>
+      <div class="svc-row"><div class="svc-n">04</div><div><div class="svc-name">CRM &amp; Technology Stack</div><div class="svc-tag">Systems</div></div><div class="svc-desc">Selection, implementation, configuration, and integration of your full revenue tech stack. Built for your business model — Salesforce, HubSpot, or whatever fits — vendor-agnostic always.</div></div>
+      <div class="svc-row"><div class="svc-n">05</div><div><div class="svc-name">Revenue Intelligence &amp; Analytics</div><div class="svc-tag">Intelligence</div></div><div class="svc-desc">Dashboards, reporting frameworks, KPI design, and data infrastructure that give leadership real-time visibility into pipeline, conversion, and revenue health.</div></div>
+      <div class="svc-row"><div class="svc-n">06</div><div><div class="svc-name">Managed RevOps Services</div><div class="svc-tag">Managed</div></div><div class="svc-desc">Ongoing fractional or fully managed RevOps — we operate your revenue systems day-to-day so you get the output of a full RevOps team without the cost or complexity of building one.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="sec sec-dark">
+  <div class="sec-inner">
+    <div class="approach-grid">
+      <div>
+        <div class="sec-label">How We Work</div>
+        <h2 class="sec-title">Five Layers.<br/>One <em>Revenue<br/>Engine.</em></h2>
+        <p class="sec-body">monetizationCloud works through five interconnected layers — all anchored to a single north star: <strong>your revenue outcomes</strong>. We never start with software. We start with what you need to achieve, then design everything beneath it.</p>
+        <div style="font-family:'Fraunces',serif;font-size:0.9rem;font-style:italic;color:rgba(255,255,255,0.2);margin:1.5rem 0 1rem;line-height:1.5;">Three ways to engage:</div>
+        <div class="modes">
+          <div class="mode"><div class="mode-dot" style="background:var(--green);"></div><div class="mode-text"><strong>Project-Based</strong> — Strategy, design, or implementation as a defined engagement</div></div>
+          <div class="mode"><div class="mode-dot" style="background:var(--sky);"></div><div class="mode-text"><strong>Fractional RevOps</strong> — Part-time embedded RevOps leadership and execution</div></div>
+          <div class="mode"><div class="mode-dot" style="background:#E8A850;"></div><div class="mode-text"><strong>Fully Managed</strong> — We run your entire RevOps function end-to-end</div></div>
+        </div>
+      </div>
+      <div class="layers">
+        <div class="al"><div class="al-num">1</div><div class="al-body" style="border-left-color:var(--green);"><div class="al-title">Outcomes &amp; Goals</div><div class="al-desc">We define your revenue outcomes — ARR targets, pipeline goals, conversion benchmarks — and use them as the filter for every decision below.</div><span class="al-tag" style="background:rgba(74,170,90,0.15);color:var(--green-light);">Strategy</span></div></div>
+        <div class="al"><div class="al-num">2</div><div class="al-body" style="border-left-color:var(--green-light);"><div class="al-title">Revenue Strategy &amp; Business Model</div><div class="al-desc">We design the GTM model, sales motion, pricing, and process framework that will deliver those outcomes for your market and stage.</div><span class="al-tag" style="background:rgba(106,196,122,0.15);color:var(--green-light);">Strategy</span></div></div>
+        <div class="al"><div class="al-num">3</div><div class="al-body" style="border-left-color:var(--teal);"><div class="al-title">Systems &amp; Technology</div><div class="al-desc">We select, implement, and integrate the CRM, marketing automation, and revenue tech that operationalizes your strategy — selected for you, not for us.</div><span class="al-tag" style="background:rgba(42,172,170,0.15);color:var(--teal);">Systems</span></div></div>
+        <div class="al"><div class="al-num">4</div><div class="al-body" style="border-left-color:var(--sky);"><div class="al-title">Best Practices &amp; Playbooks</div><div class="al-desc">We document and embed the processes, playbooks, and operating cadences that turn strategy into repeatable, scalable execution your team can run.</div><span class="al-tag" style="background:rgba(91,170,212,0.15);color:var(--sky);">Operations</span></div></div>
+        <div class="al"><div class="al-num">5</div><div class="al-body" style="border-left-color:#E8A850;"><div class="al-title">Managed Operations</div><div class="al-desc">We run it — fractional or fully managed RevOps with ongoing operations, reporting, and optimization so your revenue engine never sits idle.</div><span class="al-tag" style="background:rgba(232,168,80,0.12);color:#E8A850;">Managed</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section id="who" class="sec">
+  <div class="sec-inner">
+    <div class="who-header">
+      <h2 class="sec-title">Built for Companies<br/>Ready to <em>Grow.</em></h2>
+      <p class="sec-body">We work with companies at the inflection point — where the old way of running revenue no longer scales and a real operating system needs to be built. If you've outgrown your current motion, we should talk.</p>
+    </div>
+    <div class="who-cards">
+      <div class="who-card">
+        <div class="who-card-num">01</div>
+        <div class="who-card-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="4" fill="#EAF4EC"/>
+            <path d="M28 10 C28 10 38 18 38 28 L34 32 L22 32 L18 28 C18 18 28 10 28 10Z" fill="#3A8A4A" opacity="0.85"/>
+            <circle cx="28" cy="22" r="5" fill="#fff" opacity="0.9"/>
+            <path d="M18 28 L11 35 L18 32Z" fill="#2A7A3A" opacity="0.7"/>
+            <path d="M38 28 L45 35 L38 32Z" fill="#2A7A3A" opacity="0.7"/>
+            <ellipse cx="28" cy="36" rx="4" ry="6" fill="#E8A850" opacity="0.85"/>
+            <ellipse cx="28" cy="39" rx="2.5" ry="4" fill="#C07820" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="who-card-stage">Stage 01</div>
+        <div class="who-card-title">Startups &amp; Scale-Ups</div>
+        <div class="who-card-desc">You've found product-market fit and you're ready to scale revenue. We build the RevOps foundation that makes growth repeatable and predictable from the ground up.</div>
+      </div>
+      <div class="who-card">
+        <div class="who-card-num">02</div>
+        <div class="who-card-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="4" fill="#EAF4EC"/>
+            <rect x="14" y="22" width="24" height="22" rx="2" fill="#2A8A50" opacity="0.18"/>
+            <rect x="16" y="24" width="20" height="18" rx="1" fill="#3A8A4A" opacity="0.28"/>
+            <rect x="19" y="27" width="5" height="4" rx="1" fill="#3A8A4A" opacity="0.8"/>
+            <rect x="27" y="27" width="5" height="4" rx="1" fill="#3A8A4A" opacity="0.8"/>
+            <rect x="19" y="34" width="5" height="4" rx="1" fill="#3A8A4A" opacity="0.5"/>
+            <rect x="27" y="34" width="5" height="4" rx="1" fill="#3A8A4A" opacity="0.5"/>
+            <rect x="22" y="40" width="8" height="4" rx="1" fill="#1E5028" opacity="0.45"/>
+            <circle cx="41" cy="22" r="9" fill="#EAF4EC" stroke="#3A8A4A" stroke-width="1.2"/>
+            <circle cx="41" cy="22" r="4" fill="none" stroke="#3A8A4A" stroke-width="1.5"/>
+            <circle cx="41" cy="22" r="1.5" fill="#3A8A4A" opacity="0.7"/>
+            <rect x="40" y="14" width="2" height="3" rx="0.5" fill="#3A8A4A" opacity="0.7"/>
+            <rect x="40" y="27" width="2" height="3" rx="0.5" fill="#3A8A4A" opacity="0.7"/>
+            <rect x="33" y="21" width="3" height="2" rx="0.5" fill="#3A8A4A" opacity="0.7"/>
+            <rect x="45" y="21" width="3" height="2" rx="0.5" fill="#3A8A4A" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="who-card-stage">Stage 02</div>
+        <div class="who-card-title">Mid-Market Companies</div>
+        <div class="who-card-desc">Your revenue engine is running but it's inefficient, siloed, or opaque. We audit, redesign, and optimize the full RevOps stack to unlock the next phase of growth.</div>
+      </div>
+      <div class="who-card">
+        <div class="who-card-num">03</div>
+        <div class="who-card-icon">
+          <svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+            <rect width="56" height="56" rx="4" fill="#EAF4EC"/>
+            <rect x="10" y="40" width="7" height="8" rx="1" fill="#2A8A50" opacity="0.2"/>
+            <rect x="20" y="33" width="7" height="15" rx="1" fill="#2AACAA" opacity="0.45"/>
+            <rect x="30" y="24" width="7" height="24" rx="1" fill="#3A8A4A" opacity="0.65"/>
+            <rect x="40" y="16" width="7" height="32" rx="1" fill="#3A8A4A" opacity="0.9"/>
+            <polyline points="13,44 23,37 33,26 43,18" fill="none" stroke="#2A7A3A" stroke-width="1.5" opacity="0.7"/>
+            <circle cx="43" cy="18" r="3" fill="#3A8A4A"/>
+            <polygon points="43,11 47,18 39,18" fill="#4AAA5A" opacity="0.9"/>
+            <circle cx="18" cy="18" r="8" fill="#EAF4EC" stroke="#5BAAD4" stroke-width="1.2"/>
+            <text x="18" y="22" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" fill="#3A8FC4" font-weight="800">$</text>
+          </svg>
+        </div>
+        <div class="who-card-stage">Stage 03</div>
+        <div class="who-card-title">PE-Backed &amp; Growth Companies</div>
+        <div class="who-card-desc">You need revenue predictability, operational rigor, and data infrastructure to support a board and drive toward an exit. We build RevOps that performs under investor-grade scrutiny.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="why-split">
+    <div class="why-dark">
+      <div class="why-inner">
+        <div class="why-eyebrow">Why monetizationCloud</div>
+        <h2 class="why-title">An Outcomes<br/><em>Enablement</em><br/>Platform</h2>
+        <div class="why-pts">
+          <div class="why-pt"><div class="why-dot"></div><div><div class="why-pt-title">Strategy first, technology second</div><div class="why-pt-body">We design the business model and process before we touch a single system — so your tech stack serves your strategy, not the reverse.</div></div></div>
+          <div class="why-pt"><div class="why-dot"></div><div><div class="why-pt-title">End-to-end ownership</div><div class="why-pt-body">From initial audit through ongoing operations, we stay engaged. No hand-off decks. No abandoned implementations.</div></div></div>
+          <div class="why-pt"><div class="why-dot"></div><div><div class="why-pt-title">Vendor-agnostic expertise</div><div class="why-pt-body">We select the right tools for your business — not the tools we're incentivized to sell. Salesforce, HubSpot, whatever fits.</div></div></div>
+          <div class="why-pt"><div class="why-dot"></div><div><div class="why-pt-title">Flexible engagement models</div><div class="why-pt-body">Project-based, fractional, or fully managed — structured around what you need at your current stage.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-light">
+      <div class="why-light-inner">
+        <p class="why-quote">"We're not a software vendor. We're not a staffing agency. We're a practice that takes <em>ownership</em> of your revenue operations."</p>
+        <div class="why-rule"></div>
+        <p class="why-body">monetizationCloud was founded in 2015 on a simple belief: <strong>revenue should be engineered, not hoped for</strong>. Every business has a revenue model. Most businesses don't have a revenue system. We build the system — from the strategy that defines it, to the processes that operate it, to the technology that powers it, to the team that runs it every day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="contact-label">Let's Talk Revenue</div>
+      <h2 class="contact-title">Ready to Build<br/>Your Revenue <em>Engine?</em></h2>
+      <p class="contact-body">Tell us where you are and where you need to go. We'll take it from there — no sales deck, no pitch, just a real conversation about your revenue.</p>
+      <div class="contact-pts">
+        <div class="cpt"><div class="cpt-dot"></div><div class="cpt-text"><strong>Project-Based</strong> engagements from strategy through implementation</div></div>
+        <div class="cpt"><div class="cpt-dot"></div><div class="cpt-text"><strong>Fractional RevOps</strong> leadership embedded in your team</div></div>
+        <div class="cpt"><div class="cpt-dot"></div><div class="cpt-text"><strong>Fully Managed</strong> RevOps — we own the function end-to-end</div></div>
+        <div class="cpt"><div class="cpt-dot"></div><div class="cpt-text">monetizationcloud.com &nbsp;·&nbsp; A Josephson Labs Company</div></div>
+      </div>
+    </div>
+    <div class="form">
+      <div class="form-row">
+        <div class="ff"><label>First Name</label><input type="text" placeholder="First name"/></div>
+        <div class="ff"><label>Last Name</label><input type="text" placeholder="Last name"/></div>
+      </div>
+      <div class="ff"><label>Email</label><input type="email" placeholder="you@company.com"/></div>
+      <div class="ff"><label>Company</label><input type="text" placeholder="Company name"/></div>
+      <div class="ff">
+        <label>Where are you today?</label>
+        <select>
+          <option value="">Select your stage</option>
+          <option>Startup — building our first revenue motion</option>
+          <option>Scale-up — need to make growth repeatable</option>
+          <option>Mid-market — RevOps is broken or missing</option>
+          <option>PE-backed — need operational rigor fast</option>
+          <option>Other — just need to talk</option>
+        </select>
+      </div>
+      <div class="ff">
+        <label>What's your biggest revenue challenge?</label>
+        <textarea placeholder="Pipeline, conversion, forecasting, systems, team alignment, reporting — or all of the above..."></textarea>
+      </div>
+      <button class="btn-submit">Send It →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">
+    © 2026 monetizationCloud &nbsp;·&nbsp; monetizationcloud.com &nbsp;·&nbsp; Founded 2015<br/>
+    A Josephson Labs Company &nbsp;·&nbsp; josephsonlabs.co
+  </div>
+  <div class="fr">
+    <a href="#revops">RevOps</a>
+    <a href="#services">Services</a>
+    <a href="#approach">Approach</a>
+    <a href="#who">Who We Serve</a>
+    <a href="#contact">Let's Talk</a>
+  </div>
+</footer>
+
+</body>
+</html>
