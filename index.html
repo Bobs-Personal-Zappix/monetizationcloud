@@ -471,8 +471,8 @@ footer{background:#0A1422;color:#7F8EA3;padding:46px 0;border-top:1px solid var(
    FORM_ENDPOINT: a form service URL (for example Web3Forms or Formspree).
    When it is set, submissions are POSTed there as JSON.
    When it is empty, the form opens a pre-filled email to CONTACT_EMAIL. */
-const FORM_ENDPOINT = '';
-const FORM_ACCESS_KEY = '';           // Web3Forms access key, if used
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const FORM_ACCESS_KEY = '';           // Web3Forms access key (paste here)
 const CONTACT_EMAIL = 'hello@monetizationcloud.com';
 
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -510,13 +510,13 @@ document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.class
     if(f.elements.website.value) return; // bot
     const E=f.elements; const d={name:E.name.value.trim(),email:E.email.value.trim(),company:E.company.value.trim(),stage:E.stage.value,challenge:E.challenge.value.trim()};
     const btn=f.querySelector('button[type=submit]');
-    if(FORM_ENDPOINT){
+    if(FORM_ENDPOINT && FORM_ACCESS_KEY){
       btn.disabled=true; btn.style.opacity=.7;
       try{
         const body=Object.assign({subject:'Revenue Diagnostic request: '+d.company,from_name:'monetizationcloud.com'},d);
         if(FORM_ACCESS_KEY) body.access_key=FORM_ACCESS_KEY;
         const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
-        if(!r.ok) throw new Error(r.status);
+        const j=await r.json().catch(()=>({})); if(!r.ok||j.success===false) throw new Error(r.status);
         f.reset(); st.className='form-status ok'; st.textContent='Thanks, '+d.name.split(' ')[0]+'. Your request is in, and we will be in touch shortly.';
       }catch(err){
         st.className='form-status bad'; st.innerHTML='Something went wrong sending your request. Please email <a href="mailto:'+CONTACT_EMAIL+'" style="color:#fff">'+CONTACT_EMAIL+'</a>.';
