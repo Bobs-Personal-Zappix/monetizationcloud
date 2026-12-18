@@ -515,11 +515,12 @@ document.querySelectorAll('.reveal').forEach(el=> io ? io.observe(el) : el.class
       try{
         const body=Object.assign({subject:'Revenue Diagnostic request: '+d.company,from_name:'monetizationcloud.com'},d);
         if(FORM_ACCESS_KEY) body.access_key=FORM_ACCESS_KEY;
-        const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+        const fd=new FormData(); Object.keys(body).forEach(k=>fd.append(k,body[k]));
+        const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{Accept:'application/json'},body:fd});
         const j=await r.json().catch(()=>({})); if(!r.ok||j.success===false) throw new Error(r.status);
         f.reset(); st.className='form-status ok'; st.textContent='Thanks, '+d.name.split(' ')[0]+'. Your request is in, and we will be in touch shortly.';
       }catch(err){
-        st.className='form-status bad'; st.innerHTML='Something went wrong sending your request. Please email <a href="mailto:'+CONTACT_EMAIL+'" style="color:#fff">'+CONTACT_EMAIL+'</a>.';
+        st.className='form-status bad'; st.textContent='Something went wrong sending your request. Please try again in a moment.';
       }finally{ btn.disabled=false; btn.style.opacity=1; }
     } else {
       const subj='Revenue Diagnostic request: '+d.company;
