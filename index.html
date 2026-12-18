@@ -31,7 +31,7 @@
   --signal-ink:#1A7F7D; /* accessible on light */
   --signal-pale:#E6F4F3;
   /* Logo stack tones, used only in the layer diagram */
-  --l1:#4AAA5A; --l2:#3E9E86; --l3:#2AACAA; --l4:#4A80AA; --l5:#2A5070;
+  --l1:#4AAA5A; --l2:#3E9E86; --l3:#2AACAA; --l4:#3A94B8; --l5:#4A80AA; --l6:#2A5070;
   --sky:#5BAAD4;
   --mono:'IBM Plex Mono',ui-monospace,monospace;
   --sans:'Manrope',system-ui,-apple-system,sans-serif;
@@ -66,7 +66,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(14,26,43,0.92);backdrop-fil
 .nav-links{display:flex;align-items:center;gap:30px;}
 .nav-links a{color:#C5CFDB;text-decoration:none;font-size:14.5px;font-weight:600;transition:color .2s;}
 .nav-links a:hover{color:#fff;}
-.nav-links .btn{padding:10px 18px;font-size:14px;color:#06201F;white-space:nowrap;}
+.nav-links .btn{display:inline-block;padding:10px 18px;font-size:14px;color:#06201F;white-space:nowrap;}
 
 /* HERO */
 #hero{background:var(--ink);color:#C5CFDB;padding:96px 0 104px;position:relative;overflow:hidden;}
@@ -124,10 +124,13 @@ nav{position:sticky;top:0;z-index:50;background:rgba(14,26,43,0.92);backdrop-fil
 .cap ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;}
 .cap li{font-family:var(--mono);font-size:11px;color:var(--body);background:var(--canvas);border:1px solid var(--line);border-radius:5px;padding:3px 8px;}
 /* URM feature */
-.urm{grid-column:span 1;background:var(--ink);border-color:var(--ink);color:#B4C0CF;position:relative;overflow:hidden;}
+.urm{grid-column:1/-1;display:grid;grid-template-columns:0.9fr 1.1fr;column-gap:48px;align-items:start;background:var(--ink);border-color:var(--ink);color:#B4C0CF;position:relative;overflow:hidden;}
 .urm:hover{border-color:var(--signal);}
 .urm h3{color:#fff;}
-.urm .idx{color:var(--signal);}
+.urm .idx{color:var(--signal);grid-column:1/-1;}
+.urm h3{font-size:1.5rem;}
+.urm p{margin-bottom:0;}
+.urm .urm-flow{grid-column:2;margin-top:16px;}
 .urm .idx span:last-child{color:#8C9AAE;}
 .urm p{color:#B4C0CF;}
 .urm .urm-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;color:#DCE3EC;}
@@ -219,6 +222,9 @@ footer{background:#0A1422;color:#7F8EA3;padding:46px 0;border-top:1px solid var(
   .hero-grid,.problem-grid,.contact-grid,.principal{grid-template-columns:1fr;gap:44px;}
   .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:40px;}
   .caps,.cases{grid-template-columns:1fr 1fr;}
+  .urm{grid-template-columns:1fr;}
+  .urm .urm-flow{grid-column:1;}
+  .urm h3{margin-bottom:10px;}
   .models{grid-template-columns:1fr;}
   .model{border-right:none;border-bottom:1px solid var(--line);}
   .model:last-child{border-bottom:none;}
@@ -279,7 +285,7 @@ footer{background:#0A1422;color:#7F8EA3;padding:46px 0;border-top:1px solid var(
         <span>A Business Enablement Platform</span><span class="est">RevOps Advisory &amp; Managed Operations · Est. 2015</span>
       </div>
       <h1>Revenue systems built for how you <em>actually scale.</em></h1>
-      <p class="hero-sub">We design your go-to-market strategy, align the tech stack to it and run day-to-day Revenue Operations, so growth becomes predictable. Vendor-agnostic, senior-led.</p>
+      <p class="hero-sub">We shape your go-to-market and product strategy, align the tech stack and analytics to it, and run day-to-day Revenue Operations, so growth becomes predictable. Vendor-agnostic, senior-led.</p>
       <div class="hero-ctas">
         <a href="#contact" class="btn btn-primary">Book a Revenue Diagnostic <span aria-hidden="true">→</span></a>
         <a href="#architecture" class="btn btn-ghost">See the Architecture</a>
@@ -287,15 +293,16 @@ footer{background:#0A1422;color:#7F8EA3;padding:46px 0;border-top:1px solid var(
     </div>
 
     <div class="stack-card reveal" id="architecture" aria-label="The five-layer revenue engine">
-      <div class="stack-head"><span class="t">The Revenue Engine</span><span class="n mono">5 layers · top-down</span></div>
+      <div class="stack-head"><span class="t">The Revenue Engine</span><span class="n mono">6 layers · top-down</span></div>
       <ol class="layers">
         <li class="layer" style="--c:var(--l1)"><span class="num">L1</span><span class="name">Revenue Goals<span class="desc">ARR, pipeline and conversion targets set the filter</span></span><span class="tag">Define</span></li>
         <li class="layer" style="--c:var(--l2)"><span class="num">L2</span><span class="name">Strategy &amp; GTM<span class="desc">Business model, pricing, packaging, sales motion</span></span><span class="tag">Design</span></li>
-        <li class="layer" style="--c:var(--l3)"><span class="num">L3</span><span class="name">Process &amp; Playbooks<span class="desc">Cadences, handoffs and repeatable execution</span></span><span class="tag">Codify</span></li>
-        <li class="layer" style="--c:var(--l4)"><span class="num">L4</span><span class="name">Systems &amp; Data<span class="desc">CRM, MAP, BI and billing, integrated</span></span><span class="tag">Build</span></li>
-        <li class="layer" style="--c:var(--l5)"><span class="num">L5</span><span class="name">Managed Operations<span class="desc">Daily ownership, reporting and optimization</span></span><span class="tag">Run</span></li>
+        <li class="layer" style="--c:var(--l3)"><span class="num">L3</span><span class="name">Product Management &amp; Marketing<span class="desc">Roadmap, positioning, messaging and launches</span></span><span class="tag">Shape</span></li>
+        <li class="layer" style="--c:var(--l4)"><span class="num">L4</span><span class="name">Process &amp; Playbooks<span class="desc">Cadences, handoffs and repeatable execution</span></span><span class="tag">Codify</span></li>
+        <li class="layer" style="--c:var(--l5)"><span class="num">L5</span><span class="name">Systems &amp; Data<span class="desc">CRM, MAP, BI and billing, integrated</span></span><span class="tag">Build</span></li>
+        <li class="layer" style="--c:var(--l6)"><span class="num">L6</span><span class="name">Analytics &amp; Reporting<span class="desc">Dashboards, analysis and forecasts leaders trust</span></span><span class="tag">Measure</span></li>
       </ol>
-      <div class="flow-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="#2AACAA" stroke-width="1.5"/></svg>Every layer is chosen to serve the one above it. Software comes after strategy.</div>
+      <div class="flow-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" stroke="#2AACAA" stroke-width="1.5"/></svg>Every layer is chosen to serve the one above it. Software comes after strategy, and we can run it all for you.</div>
     </div>
   </div>
 </section>
@@ -325,14 +332,15 @@ footer{background:#0A1422;color:#7F8EA3;padding:46px 0;border-top:1px solid var(
   <div class="wrap">
     <div class="sec-head reveal">
       <div><div class="kicker">Capabilities</div><h2>One practice across the full revenue architecture.</h2></div>
-      <p class="lede">Five disciplines, delivered together so strategy, process and systems stay aligned, plus the URM, the system we created to drive product utilization.</p>
+      <p class="lede">Six disciplines, delivered together so strategy, product, process, systems and analytics stay aligned, plus the URM, the system we created to drive product utilization.</p>
     </div>
     <div class="caps">
       <article class="cap reveal"><div class="idx"><span>01</span><span>Strategy</span></div><h3>Revenue Strategy &amp; GTM Design</h3><p>The revenue architecture of the business: go-to-market model, pricing and packaging, sales motion and channel strategy.</p><ul><li>GTM model</li><li>Pricing</li><li>Packaging</li><li>Channels</li></ul></article>
-      <article class="cap reveal"><div class="idx"><span>02</span><span>Operations</span></div><h3>Sales &amp; Marketing Operations</h3><p>Pipeline management, territory and quota design, lead management and campaign operations, run as one connected motion.</p><ul><li>Pipeline</li><li>Territories</li><li>Lead flow</li><li>Attribution</li></ul></article>
-      <article class="cap reveal"><div class="idx"><span>03</span><span>Systems</span></div><h3>Vendor-Agnostic Tech Stack</h3><p>Selection, implementation and integration of CRM, marketing automation, BI and billing, chosen for your model and never for a resale margin.</p><ul><li>CRM</li><li>MAP</li><li>BI</li><li>CPQ &amp; billing</li></ul></article>
-      <article class="cap reveal"><div class="idx"><span>04</span><span>Intelligence</span></div><h3>Revenue Intelligence &amp; Forecasting</h3><p>KPI design, dashboards and forecast methodology that give leadership and the board a number they can trust.</p><ul><li>KPIs</li><li>Dashboards</li><li>Forecasting</li></ul></article>
-      <article class="cap reveal"><div class="idx"><span>05</span><span>Enablement</span></div><h3>Playbooks &amp; Enablement</h3><p>Documented processes, playbooks and operating cadences that turn strategy into repeatable execution your team can run.</p><ul><li>Playbooks</li><li>Cadences</li><li>Onboarding</li></ul></article>
+      <article class="cap reveal"><div class="idx"><span>02</span><span>Product</span></div><h3>Product Management &amp; Product Marketing</h3><p>Roadmaps tied to revenue, plus the positioning, messaging and launches that take products to market and help sales win.</p><ul><li>Roadmap</li><li>Positioning</li><li>Messaging</li><li>Launches</li></ul></article>
+      <article class="cap reveal"><div class="idx"><span>03</span><span>Operations</span></div><h3>Sales &amp; Marketing Operations</h3><p>Pipeline management, territory and quota design, lead management and campaign operations, run as one connected motion.</p><ul><li>Pipeline</li><li>Territories</li><li>Lead flow</li><li>Attribution</li></ul></article>
+      <article class="cap reveal"><div class="idx"><span>04</span><span>Systems</span></div><h3>Vendor-Agnostic Tech Stack</h3><p>Selection, implementation and integration of CRM, marketing automation, BI and billing, chosen for your model and never for a resale margin.</p><ul><li>CRM</li><li>MAP</li><li>BI</li><li>CPQ &amp; billing</li></ul></article>
+      <article class="cap reveal"><div class="idx"><span>05</span><span>Analytics</span></div><h3>Analytics, Reporting &amp; Forecasting</h3><p>KPI design, dashboards, reporting and analysis, plus a forecast methodology that gives leadership and the board a number they can trust.</p><ul><li>KPIs</li><li>Dashboards</li><li>Analysis</li><li>Forecasting</li></ul></article>
+      <article class="cap reveal"><div class="idx"><span>06</span><span>Enablement</span></div><h3>Playbooks &amp; Enablement</h3><p>Documented processes, playbooks and operating cadences that turn strategy into repeatable execution your team can run.</p><ul><li>Playbooks</li><li>Cadences</li><li>Onboarding</li></ul></article>
       <article class="cap urm reveal"><div class="idx"><span>URM</span><span>Created by monetizationCloud</span></div><h3>The Utilization Resource Manager</h3><p>A new kind of system that helps businesses get their customers using their products more, and more fully, so adoption turns into loyalty, renewals and recurring revenue.</p><div class="urm-flow"><span>Adoption</span><i>→</i><span>Utilization</span><i>→</i><span>Renewal</span><i>→</i><span>Expansion</span></div></article>
     </div>
     <div class="ecosystem reveal">
@@ -397,10 +405,10 @@ footer{background:#0A1422;color:#7F8EA3;padding:46px 0;border-top:1px solid var(
       </article>
       <article class="case reveal">
         <div class="badge">Enterprise software division · Turnaround</div>
-        <div class="metric">From sunset to <b>40% YoY</b> growth and a successful sale</div>
-        <div class="row"><span class="k">Before</span><span class="v">An acquired enterprise software division placed in sunset mode, with stalled commercial momentum.</span></div>
-        <div class="row"><span class="k">Built</span><span class="v">A restarted go-to-market and operating structure, scaling the organization to 130 people.</span></div>
-        <div class="row after"><span class="k">After</span><span class="v">40% year-over-year revenue growth and a division positioned for a successful sale.</span></div>
+        <div class="metric">From sunset to <b>$130M+</b> in revenue and a successful sale</div>
+        <div class="row"><span class="k">Before</span><span class="v">An acquired enterprise software division placed in sunset mode at roughly $90M in revenue, with stalled commercial momentum.</span></div>
+        <div class="row"><span class="k">Built</span><span class="v">A restarted go-to-market and operating structure, growing the organization from 0 to 130 people.</span></div>
+        <div class="row after"><span class="k">After</span><span class="v">Revenue grew from ~$90M to $130M+ with 40% year-over-year growth, and the division was positioned for a successful sale.</span></div>
       </article>
     </div>
 
